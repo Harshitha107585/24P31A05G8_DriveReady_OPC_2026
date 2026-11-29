@@ -1,51 +1,32 @@
-# Day 2 – AI Bakery Chatbot
+# Day 2 – Bakery Chatbot with Memory
 
-## Objective
-Create a simple AI chatbot for Sweet Crumbs Home Bakery using LangChain and the Groq chat model.
+## Overview
+An improved AI chatbot for Sweet Crumbs Home Bakery that answers customer questions using system prompts and conversation history.
 
 ## Features
-- Connects to Groq using `ChatGroq`.
-- Uses the `openai/gpt-oss-120b` model with temperature set to `0`.
-- Answers bakery customer questions using a system prompt.
-- Supports an interactive conversation until the user types `exit`.
+- Answers questions about menu items, prices and bakery policies.
+- Remembers recent customer details and orders.
+- Calculates total prices using Python functions.
+- Logs function calls using decorators.
+- Handles API rate-limit and connection errors.
 
-## Bakery information in the system prompt
-- Cakes are baked to order.
-- Orders need 24 hours' notice.
-- All cakes have eggless versions.
-- The chatbot must not promise delivery times.
-- If it does not know an answer, it should say so.
-- Replies should be polite and under 60 words.
+## Technologies Used
+Python, Google Colab, OpenAI Python SDK and LLM API.
 
-## Requirements
-- Python 3.9 or later
-- A Groq API key
+## Concepts Covered
+- System, user and assistant message roles
+- Prompt engineering and few-shot prompting
+- JSON and Python dictionaries
+- Conversation history and context trimming
+- Functions, type hints, decorators and exception handling
 
-Install the required package:
+## How to Run
+1. Run the Day 1 API setup in Google Colab.
+2. Run the Day 2 code (`task.py`).
+3. Enter bakery-related questions.
+4. Type `exit`, `bye` or `quit` to stop.
 
-```bash
-pip install langchain-groq
-```
+Keep API keys private and do not upload them to GitHub.
 
-## Set the API key
-
-The original notebook retrieves the key from Google Colab Secrets using `userdata.get("Grokapi")`.
-For running this Python file locally, set the key as an environment variable instead.
-
-**Windows PowerShell:**
-
-```powershell
-$env:GROQ_API_KEY="your_groq_api_key"
-```
-
-## Run
-
-```powershell
-python task.py
-```
-
-Type a question at the `You:` prompt. Type `exit` to end the chat.
-
-## Example questions
-- How can I order?
-- Do you provide eggless cakes?
+## Learning Outcome
+Understand how to build a context-aware chatbot with structured prompts, conversation memory and basic error handling.
